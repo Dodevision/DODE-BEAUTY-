@@ -1,1 +1,56 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DODE BEAUTY</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><main><header><b>DB</b><div><h1>DODE BEAUTY</h1><p>Le salon bien organisé.</p></div></header><section><h2>Créer l'espace de mon salon</h2><form id="signup-form"><label>Nom du salon<input id="salon" required></label><label>Adresse e-mail<input id="email" type="email" required></label><label>Numéro WhatsApp<input id="phone" type="tel" required placeholder="+225…"></label><label>Mot de passe<input id="password" type="password" minlength="8" required></label><button>Créer mon compte</button></form><hr><h2>Déjà inscrit ?</h2><form id="login-form"><label>E-mail<input id="login-email" type="email" required></label><label>Mot de passe<input id="login-password" type="password" required></label><button type="submit">Se connecter</button></form><p id="message"></p></section><footer>© DODE VISION · DODE BEAUTY</footer></main><script src="config.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717"><title>DODE BEAUTY — Gestion de salon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">D</span><div><b>DODE BEAUTY</b><small>Gestion de salon</small></div></div>
+    <nav>
+      <button class="nav active" data-view="dashboard">▦ Tableau de bord</button>
+      <button class="nav" data-view="appointments">▣ Rendez-vous</button>
+      <button class="nav" data-view="clients">♙ Clients</button>
+      <button class="nav" data-view="services">✂ Services</button>
+    </nav>
+    <div class="sidebar-foot">Prototype de démonstration<br><span>Vos données restent sur cet appareil.</span></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">ESPACE PROFESSIONNEL</p><h1 id="page-title">Tableau de bord</h1></div><div class="salon-pill">✦ Mon salon</div></header>
+    <section id="dashboard" class="view">
+      <div class="welcome"><div><p class="eyebrow gold">BIENVENUE SUR DODE BEAUTY</p><h2>Votre salon, mieux organisé.</h2><p>Suivez vos rendez-vous, vos clients et vos services au même endroit.</p></div><div class="welcome-icon">✂</div></div>
+      <div class="stats">
+        <article class="stat"><span>Rendez-vous enregistrés</span><b id="stat-appointments">0</b><small>Au total</small></article>
+        <article class="stat"><span>Clients</span><b id="stat-clients">0</b><small>Dans votre fichier</small></article>
+        <article class="stat"><span>Services</span><b id="stat-services">0</b><small>Prestations proposées</small></article>
+        <article class="stat"><span>Recettes notées</span><b id="stat-revenue">0 F</b><small>Rendez-vous terminés</small></article>
+      </div>
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">VOTRE ACTIVITÉ</p><h3>Prochains rendez-vous</h3></div><button class="primary" data-go="appointments">+ Ajouter un rendez-vous</button></div><div id="upcoming-list" class="empty">Aucun rendez-vous pour le moment. Ajoutez votre premier rendez-vous.</div></div>
+    </section>
+    <section id="appointments" class="view hidden">
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">PLANNING</p><h3>Ajouter un rendez-vous</h3></div></div>
+        <form id="appointment-form" class="form-grid">
+          <label>Nom du client<input name="client" required placeholder="Ex. Awa Koné"></label>
+          <label>Téléphone<input name="phone" placeholder="Ex. 07 00 00 00 00"></label>
+          <label>Prestation<select name="service" id="appointment-service"></select></label>
+          <label>Date et heure<input name="datetime" type="datetime-local" required></label>
+          <label>Prix (FCFA)<input name="price" type="number" min="0" required placeholder="Ex. 5000"></label>
+          <label>Statut<select name="status"><option>Prévu</option><option>Terminé</option><option>Annulé</option></select></label>
+          <button class="primary full">Enregistrer le rendez-vous</button>
+        </form>
+      </div>
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">PLANNING</p><h3>Tous les rendez-vous</h3></div></div><div id="appointments-list" class="table-wrap"></div></div>
+    </section>
+    <section id="clients" class="view hidden">
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">FICHIER CLIENTS</p><h3>Ajouter un client</h3></div></div><form id="client-form" class="form-grid"><label>Nom complet<input name="name" required placeholder="Nom du client"></label><label>Téléphone<input name="phone" placeholder="Numéro de téléphone"></label><label class="full">Notes<textarea name="notes" placeholder="Préférences, remarques…"></textarea></label><button class="primary full">Ajouter le client</button></form></div>
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">CONTACTS</p><h3>Liste des clients</h3></div></div><div id="clients-list" class="table-wrap"></div></div>
+    </section>
+    <section id="services" class="view hidden">
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">CATALOGUE</p><h3>Ajouter une prestation</h3></div></div><form id="service-form" class="form-grid"><label>Nom du service<input name="name" required placeholder="Ex. Tresses"></label><label>Prix (FCFA)<input name="price" type="number" min="0" required placeholder="Ex. 10000"></label><button class="primary full">Ajouter le service</button></form></div>
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">VOTRE OFFRE</p><h3>Prestations disponibles</h3></div></div><div id="services-list" class="table-wrap"></div></div>
+    </section>
+    <footer>DODE BEAUTY · Version prototype · Gestion locale sur cet appareil</footer>
+  </main>
+  <script src="app.js"></script>
+</body></html>
