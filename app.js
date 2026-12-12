@@ -19,3 +19,53 @@ $('#client-form').addEventListener('submit',e=>{e.preventDefault();const f=new F
 $('#service-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);services.push({id:Date.now(),name:f.get('name'),price:Number(f.get('price'))});e.target.reset();save()});
 document.addEventListener('click',e=>{const id=Number(e.target.dataset.deleteAppointment);if(id){appointments=appointments.filter(x=>x.id!==id);save()}const cid=Number(e.target.dataset.deleteClient);if(cid){clients=clients.filter(x=>x.id!==cid);save()}const sid=Number(e.target.dataset.deleteService);if(sid){services=services.filter(x=>x.id!==sid);save()}});
 render();
+// CONNEXION DODE BEAUTY
+
+const supabaseClient = window.supabase.createClient(
+  window.DODE_SUPABASE_URL,
+  window.DODE_SUPABASE_PUBLISHABLE_KEY
+);
+
+// Inscription
+async function inscrireUtilisateur(email, motDePasse) {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: motDePasse
+  });
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  alert("Inscription réussie ! Vérifie ton adresse e-mail.");
+  return data;
+}
+
+// Connexion
+async function connecterUtilisateur(email, motDePasse) {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: motDePasse
+  });
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  alert("Bienvenue dans DODE BEAUTY !");
+  return data;
+}
+
+// Déconnexion
+async function deconnecterUtilisateur() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  alert("Déconnexion réussie.");
+}
